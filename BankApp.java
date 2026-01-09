@@ -2,28 +2,28 @@ package HCL_Projects;
 import java.io.*;
 import java.util.Scanner;
 
-/* ================= ABSTRACT CLASS ================= */
+
 abstract class BankAccount implements Serializable {
-    private int accNo;            // Encapsulation
+    private int accNo;            
     private String name;
     protected double balance;
 
-    // Constructor
+   
     BankAccount(int accNo, String name, double balance) {
         this.accNo = accNo;
         this.name = name;
         this.balance = balance;
     }
 
-    // Getter (Encapsulation)
+   
     public double getBalance() {
         return balance;
     }
 
-    // Abstract method
+   
     abstract void withdraw(double amt);
 
-    // Method Overloading
+    
     void deposit(double amt) {
         balance += amt;
     }
@@ -35,14 +35,14 @@ abstract class BankAccount implements Serializable {
     }
 }
 
-/* ================= SAVINGS ACCOUNT ================= */
+
 class SavingsAccount extends BankAccount {
 
     SavingsAccount(int a, String n, double b) {
         super(a, n, b);
     }
 
-    // Method Overriding
+  
     void withdraw(double amt) {
         if (balance >= amt)
             balance -= amt;
@@ -51,7 +51,7 @@ class SavingsAccount extends BankAccount {
     }
 }
 
-/* ================= CURRENT ACCOUNT ================= */
+
 class CurrentAccount extends BankAccount {
 
     CurrentAccount(int a, String n, double b) {
@@ -59,16 +59,16 @@ class CurrentAccount extends BankAccount {
     }
 
     void withdraw(double amt) {
-        balance -= amt; // Overdraft allowed
+        balance -= amt; 
     }
 }
 
-/* ================= MAIN CLASS ================= */
+
 public class BankApp {
 
     static final String FILE = "bank.dat";
 
-    // Save object to file
+    
     static void save(BankAccount acc) throws Exception {
         ObjectOutputStream out =
                 new ObjectOutputStream(new FileOutputStream(FILE));
@@ -76,7 +76,7 @@ public class BankApp {
         out.close();
     }
 
-    // Load object from file
+    
     static BankAccount load() throws Exception {
         ObjectInputStream in =
                 new ObjectInputStream(new FileInputStream(FILE));
@@ -91,7 +91,7 @@ public class BankApp {
 
         File f = new File(FILE);
 
-        // Create account if file not present
+       
         if (!f.exists()) {
             System.out.println("1. Savings Account");
             System.out.println("2. Current Account");
@@ -105,7 +105,7 @@ public class BankApp {
             save(acc);
         }
 
-        // Runtime Polymorphism
+      
         acc = load();
 
         int ch;
